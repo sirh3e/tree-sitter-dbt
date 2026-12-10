@@ -106,6 +106,11 @@ npx tree-sitter test         # corpus (test/corpus) and highlight tests
 cargo test                   # the Rust binding
 ```
 
+Code that failed to parse in a reported issue or pull request gets a
+regression test in `test/corpus/issues/`, one file per report named
+`<number>-<slug>.txt` (e.g. `0001-set-parenthesised-target.txt`), with test
+names starting `#<number>:` and inputs trimmed from the real code.
+
 `src/parser.c` is generated and committed; CI fails while it differs from
 `grammar.js`. The external scanner (`src/scanner.c`) lexes the two tokens a
 regular expression cannot: the text between tags, and everything inside
