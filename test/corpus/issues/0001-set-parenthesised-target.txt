@@ -1,0 +1,54 @@
+============================================================
+#1: set with a parenthesised, multi-line target
+============================================================
+{% set (
+    database_name,
+    schema_name,
+) = elementary.get_package_database_and_schema("elementary") %}
+
+------------------------------------------------------------
+
+(source_file
+  (set_statement
+    (target_tuple
+      (identifier)
+      (identifier))
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (argument_list
+        (string
+          (string_content)))))
+  (content))
+
+============================================================
+#1: set with a parenthesised target and whitespace control
+============================================================
+{%- set (
+    raw_min_bucket_start,
+    max_bucket_end,
+) = elementary.get_metric_buckets_min_and_max(
+    model_relation=model_relation,
+    days_back=days_back,
+) %}
+
+------------------------------------------------------------
+
+(source_file
+  (set_statement
+    (target_tuple
+      (identifier)
+      (identifier))
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (argument_list
+        (keyword_argument
+          (identifier)
+          (identifier))
+        (keyword_argument
+          (identifier)
+          (identifier)))))
+  (content))

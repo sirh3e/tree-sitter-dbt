@@ -747,16 +747,11 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_set_target"
+                "name": "_target"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_bare_name_tuple"
-                },
-                "named": true,
-                "value": "tuple"
+                "type": "SYMBOL",
+                "name": "_namespace_ref"
               }
             ]
           }
@@ -875,44 +870,41 @@
         },
         {
           "type": "SYMBOL",
-          "name": "attribute"
+          "name": "_namespace_ref"
         }
       ]
     },
-    "_bare_name_tuple": {
+    "_namespace_ref": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "namespace_ref"
+      },
+      "named": true,
+      "value": "attribute"
+    },
+    "namespace_ref": {
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "REPEAT1",
+          "type": "FIELD",
+          "name": "object",
           "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "identifier"
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": ","
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "STRING",
+          "value": "."
+        },
+        {
+          "type": "FIELD",
+          "name": "attribute",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
         }
       ]
     },

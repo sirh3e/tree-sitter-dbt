@@ -158,7 +158,7 @@ export default grammar({
     set_statement: ($) =>
       seq(
         $._tag_open, 'set',
-        field('left', choice($._set_target, alias($._bare_name_tuple, $.tuple))),
+        field('left', choice($._target, $._namespace_ref)),
         '=',
         field('right', choice($._expression, alias($._bare_tuple, $.tuple))),
         $._tag_close,
@@ -173,10 +173,12 @@ export default grammar({
         $._tag_open, 'endset', $._tag_close,
       ),
 
-    _set_target: ($) => choice($.identifier, $.attribute),
+    _set_target: ($) => choice($.identifier, $._namespace_ref),
 
-    _bare_name_tuple: ($) =>
-      seq($.identifier, repeat1(seq(',', $.identifier)), optional(',')),
+    // Jinja only assigns to `name.attr` (a namespace), never `a.b.c` or `f().x`
+    _namespace_ref: ($) => alias($.namespace_ref, $.attribute),
+
+    namespace_ref: ($) => seq(field('object', $.identifier), '.', field('attribute', $.identifier)),
 
     raw_block: ($) =>
       seq(
