@@ -751,7 +751,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "attribute"
+                "name": "_namespace_ref"
               }
             ]
           }
@@ -870,7 +870,41 @@
         },
         {
           "type": "SYMBOL",
-          "name": "attribute"
+          "name": "_namespace_ref"
+        }
+      ]
+    },
+    "_namespace_ref": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "namespace_ref"
+      },
+      "named": true,
+      "value": "attribute"
+    },
+    "namespace_ref": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "object",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "."
+        },
+        {
+          "type": "FIELD",
+          "name": "attribute",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
         }
       ]
     },
@@ -3330,14 +3364,6 @@
     [
       "parameters",
       "_primary_expression"
-    ],
-    [
-      "_target_item",
-      "_primary_expression"
-    ],
-    [
-      "target_tuple",
-      "tuple"
     ],
     [
       "elif_clause"

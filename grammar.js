@@ -47,9 +47,6 @@ export default grammar({
     // {% call (row) macro(row) %}: parameters, not an expression
     [$.parameters, $.tuple],
     [$.parameters, $._primary_expression],
-    // {% set (a, b) = x %}: a target, not the object of an attribute
-    [$._target_item, $._primary_expression],
-    [$.target_tuple, $.tuple],
     // the body of an elif or else ends where a `{%` opens elif, else or the end
     [$.elif_clause],
     [$.else_clause],
@@ -161,7 +158,7 @@ export default grammar({
     set_statement: ($) =>
       seq(
         $._tag_open, 'set',
-        field('left', choice($._target, $.attribute)),
+        field('left', choice($._target, $._namespace_ref)),
         '=',
         field('right', choice($._expression, alias($._bare_tuple, $.tuple))),
         $._tag_close,
@@ -176,7 +173,12 @@ export default grammar({
         $._tag_open, 'endset', $._tag_close,
       ),
 
-    _set_target: ($) => choice($.identifier, $.attribute),
+    _set_target: ($) => choice($.identifier, $._namespace_ref),
+
+    // Jinja only assigns to `name.attr` (a namespace), never `a.b.c` or `f().x`
+    _namespace_ref: ($) => alias($.namespace_ref, $.attribute),
+
+    namespace_ref: ($) => seq(field('object', $.identifier), '.', field('attribute', $.identifier)),
 
     raw_block: ($) =>
       seq(
